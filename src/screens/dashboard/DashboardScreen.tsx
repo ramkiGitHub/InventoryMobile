@@ -6,12 +6,14 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, StyleSheet, ScrollView, RefreshControl, Alert } from 'react-native';
 import { Text, Card, Button, Divider } from 'react-native-paper';
+import { useNavigation } from '@react-navigation/native';
 import { useAuth } from '../../context/AuthContext';
 import { colors, spacing, typography, shadows } from '../../theme';
 import { Loading, ErrorMessage, EmptyState } from '../../components/common';
 import KPICard from '../../components/common/KPICard';
 import LowStockItem from '../../components/common/LowStockItem';
 import BarChart from '../../components/charts/BarChart';
+import { ReportCard } from '../../components/reports';
 import dashboardService from '../../services/dashboard.service';
 import productService from '../../services/product.service';
 import { DashboardStats, LowStockAlert, WarehouseUtilization } from '../../types';
@@ -19,6 +21,7 @@ import { formatDateTime, formatIndianCurrency, formatPercentage } from '../../ut
 
 export const DashboardScreen: React.FC = () => {
   const { user } = useAuth();
+  const navigation = useNavigation();
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -183,6 +186,58 @@ export const DashboardScreen: React.FC = () => {
           </Card>
         )}
 
+        {/* Reports Section */}
+        <Card style={styles.card}>
+          <Card.Content>
+            <View style={styles.sectionHeader}>
+              <View>
+                <Text style={styles.sectionTitle}>Reports & Analytics</Text>
+                <Text style={styles.sectionSubtitle}>
+                  Generate detailed inventory reports
+                </Text>
+              </View>
+              <Button
+                mode="text"
+                compact
+                onPress={() => navigation.navigate('Reports' as never)}
+              >
+                View All
+              </Button>
+            </View>
+            <Divider style={styles.divider} />
+            <View style={styles.reportsGrid}>
+              <ReportCard
+                icon="chart-bar"
+                title="Stock Levels"
+                description="Current stock across warehouses"
+                color={colors.primary}
+                onPress={() => navigation.navigate('StockLevelsReport' as never)}
+              />
+              <ReportCard
+                icon="swap-horizontal"
+                title="Inventory Movements"
+                description="Transaction history"
+                color={colors.info}
+                onPress={() => navigation.navigate('InventoryMovementsReport' as never)}
+              />
+              <ReportCard
+                icon="alert-circle"
+                title="Low Stock Alerts"
+                description="Items below minimum level"
+                color={colors.warning}
+                onPress={() => navigation.navigate('LowStockReport' as never)}
+              />
+              <ReportCard
+                icon="warehouse"
+                title="Warehouse Utilization"
+                description="Capacity usage metrics"
+                color={colors.success}
+                onPress={() => navigation.navigate('WarehouseUtilizationReport' as never)}
+              />
+            </View>
+          </Card.Content>
+        </Card>
+
         {/* Low Stock Alerts */}
         <Card style={styles.card}>
           <Card.Content>
@@ -298,6 +353,9 @@ const styles = StyleSheet.create({
   },
   divider: {
     marginBottom: spacing.md,
+  },
+  reportsGrid: {
+    marginTop: spacing.sm,
   },
   categoryChips: {
     flexDirection: 'row',

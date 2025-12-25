@@ -15,6 +15,12 @@ import ProductDetailScreen from '../screens/products/ProductDetailScreen';
 import ProductFormScreen from '../screens/products/ProductFormScreen';
 import { WarehouseDetailScreen, WarehouseFormScreen } from '../screens/warehouses';
 import { InventoryDetailScreen } from '../screens/inventory';
+import { 
+  StockLevelsReportScreen, 
+  InventoryMovementsReportScreen,
+  LowStockReportScreen,
+  WarehouseUtilizationReportScreen
+} from '../screens/reports';
 
 const Stack = createStackNavigator();
 
@@ -123,6 +129,26 @@ export const MainNavigator: React.FC = () => {
         name="InventoryDetail"
         component={InventoryDetailScreen}
         options={{ title: 'Inventory Details' }}
+      />
+      <Stack.Screen
+        name="StockLevelsReport"
+        component={StockLevelsReportScreen}
+        options={{ title: 'Stock Levels Report' }}
+      />
+      <Stack.Screen
+        name="InventoryMovementsReport"
+        component={InventoryMovementsReportScreen}
+        options={{ title: 'Inventory Movements Report' }}
+      />
+      <Stack.Screen
+        name="LowStockReport"
+        component={LowStockReportScreen}
+        options={{ title: 'Low Stock Alerts' }}
+      />
+      <Stack.Screen
+        name="WarehouseUtilizationReport"
+        component={WarehouseUtilizationReportScreen}
+        options={{ title: 'Warehouse Utilization' }}
       />
     </Stack.Navigator>
   );
