@@ -34,9 +34,17 @@ export const KPICard: React.FC<KPICardProps> = ({
     : value;
 
   const CardWrapper = onPress ? TouchableOpacity : View;
+  const accessibilityLabel = `${title}: ${formattedValue}`;
 
   return (
-    <CardWrapper onPress={onPress} activeOpacity={0.7}>
+    <CardWrapper
+      onPress={onPress}
+      activeOpacity={0.7}
+      accessible={true}
+      accessibilityLabel={accessibilityLabel}
+      accessibilityRole={onPress ? 'button' : 'text'}
+      accessibilityHint={onPress ? `View detailed ${title}` : undefined}
+    >
       <Card style={styles.card}>
         <Card.Content style={styles.content}>
           <View style={styles.header}>
