@@ -12,8 +12,11 @@ export interface InventoryLevel extends BaseEntity {
   quantity: number;
   reserved_quantity: number;
   available_quantity: number;
-  min_stock_level?: number;
-  max_stock_level?: number;
+  minimum_stock_level: number;
+  maximum_stock_level?: number;
+  reorder_point?: number;
+  is_low_stock: boolean;
+  is_overstocked: boolean;
   product?: Product;
   warehouse?: Warehouse;
 }
@@ -21,14 +24,18 @@ export interface InventoryLevel extends BaseEntity {
 export interface InventoryCreate {
   product_id: number;
   warehouse_id: number;
-  quantity: number;
-  min_stock_level?: number;
-  max_stock_level?: number;
+  quantity?: number;
+  minimum_stock_level?: number;
+  maximum_stock_level?: number;
+  reorder_point?: number;
 }
 
 export interface InventoryUpdate {
-  min_stock_level?: number;
-  max_stock_level?: number;
+  quantity?: number;
+  reserved_quantity?: number;
+  minimum_stock_level?: number;
+  maximum_stock_level?: number;
+  reorder_point?: number;
 }
 
 export interface InventoryAdjustment {
@@ -51,6 +58,7 @@ export interface InventoryTransfer {
 export interface InventoryListParams {
   skip?: number;
   limit?: number;
+  include_inactive?: boolean;
   product_id?: number;
   warehouse_id?: number;
   status?: StockStatus;

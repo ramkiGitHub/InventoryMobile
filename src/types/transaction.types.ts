@@ -11,9 +11,12 @@ export interface Transaction extends BaseEntity {
   warehouse_id: number;
   transaction_type: TransactionType;
   quantity: number;
-  reference_number?: string;
+  reference?: string;
   notes?: string;
+  performed_by?: string;
   destination_warehouse_id?: number;
+  previous_quantity?: number;
+  new_quantity?: number;
   product?: Product;
   warehouse?: Warehouse;
   destination_warehouse?: Warehouse;

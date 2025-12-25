@@ -18,8 +18,8 @@ export type StockStatus = 'OUT_OF_STOCK' | 'LOW_STOCK' | 'IN_STOCK' | 'OVERSTOCK
 export interface PaginatedResponse<T> {
   items: T[];
   total: number;
-  skip: number;
-  limit: number;
+  page: number;
+  page_size: number;
 }
 
 export interface ApiError {

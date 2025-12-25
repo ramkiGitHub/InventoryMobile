@@ -11,6 +11,10 @@ import { useAuth } from '../context/AuthContext';
 import { colors } from '../theme';
 import BottomTabNavigator from './BottomTabNavigator';
 import ReportsScreen from '../screens/reports/ReportsScreen';
+import ProductDetailScreen from '../screens/products/ProductDetailScreen';
+import ProductFormScreen from '../screens/products/ProductFormScreen';
+import { WarehouseDetailScreen, WarehouseFormScreen } from '../screens/warehouses';
+import { InventoryDetailScreen } from '../screens/inventory';
 
 const Stack = createStackNavigator();
 
@@ -90,6 +94,35 @@ export const MainNavigator: React.FC = () => {
         name="Reports"
         component={ReportsScreen}
         options={{ title: 'Reports & Analytics' }}
+      />
+      <Stack.Screen
+        name="ProductDetail"
+        component={ProductDetailScreen}
+        options={{ title: 'Product Details' }}
+      />
+      <Stack.Screen
+        name="ProductForm"
+        component={ProductFormScreen}
+        options={({ route }: any) => ({
+          title: route.params?.productId ? 'Edit Product' : 'Add Product',
+        })}
+      />
+      <Stack.Screen
+        name="WarehouseDetail"
+        component={WarehouseDetailScreen}
+        options={{ title: 'Warehouse Details' }}
+      />
+      <Stack.Screen
+        name="WarehouseForm"
+        component={WarehouseFormScreen}
+        options={({ route }: any) => ({
+          title: route.params?.warehouseId ? 'Edit Warehouse' : 'Add Warehouse',
+        })}
+      />
+      <Stack.Screen
+        name="InventoryDetail"
+        component={InventoryDetailScreen}
+        options={{ title: 'Inventory Details' }}
       />
     </Stack.Navigator>
   );

@@ -67,9 +67,8 @@ class DashboardService {
       API_ENDPOINTS.REPORTS.WAREHOUSE_UTILIZATION
     );
     return response.data.items.map((item: any) => ({
-      warehouseId: item.warehouse_id,
-      warehouseName: item.warehouse_name,
       warehouseCode: item.warehouse_code,
+      warehouseName: item.warehouse_name,
       city: item.city,
       totalProducts: item.total_products,
       totalQuantity: item.total_quantity,

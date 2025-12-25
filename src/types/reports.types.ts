@@ -12,7 +12,6 @@ export interface DashboardStats {
 }
 
 export interface WarehouseUtilization {
-  warehouseId: number;
   warehouseCode: string;
   warehouseName: string;
   city: string;
